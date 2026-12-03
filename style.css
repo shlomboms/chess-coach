@@ -148,3 +148,5 @@ nav.main button.on{color:var(--text);border-color:var(--accent)}
 .bad{color:#ff8a80;font-weight:700}.ok{color:#8fc46a;font-weight:700}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .cards .card ul{padding-left:18px;margin:6px 0;font-size:13px}.spark{width:100%;height:90px;background:var(--panel2);border-radius:8px}
 .acct{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.credits{max-width:720px;max-height:80vh;overflow:auto;font-size:13px}
+
+.pl .sq .co{font-size:12px}.pm ul{padding-left:18px}
