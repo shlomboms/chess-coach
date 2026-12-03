@@ -108,5 +108,5 @@ $('#anaR').onclick=()=>analyseBatch(10);$('#rep').querySelectorAll('[data-rv]').
 /* ---------- tabs, events ---------- */
 function tab(t){document.querySelectorAll('.pane').forEach(e=>e.classList.toggle('hidden',e.id!=t));document.querySelectorAll('nav.main button').forEach(b=>b.classList.toggle('on',b.dataset.t==t))}
 document.querySelectorAll('nav.main button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
-$('#conn').onclick=connect;$('#acct').onkeydown=e=>e.key=='Enter'&&connect();$('#credit').onclick=e=>{e.preventDefault();$('#cmodal').classList.remove('hidden')};$('#cclose').onclick=()=>$('#cmodal').classList.add('hidden');
+$('#conn').onclick=connect;$('#acct').onkeydown=e=>{if(e.key=='Enter')connect()};$('#credit').onclick=e=>{e.preventDefault();$('#cmodal').classList.remove('hidden')};$('#cclose').onclick=()=>$('#cmodal').classList.add('hidden');
 daily();opn();learn();rep();if(S.user){$('#acct').value=S.user;connect()}
