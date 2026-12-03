@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess Coach</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<header><h1>♞ Chess Coach</h1><p>Your own games, reviewed by Stockfish on your device. A 10-minute lesson every day, built from your mistakes.</p></header>
+<div class="card acct"><label class="small">chess.com username <input type="text" id="acct" size="14" autocapitalize="off" autocomplete="off"></label><button class="btn primary" id="conn">Connect</button><span class="status" id="cst"></span></div>
+<nav class="main"><button data-t="daily" class="on">Daily Lesson</button><button data-t="review">Review a game</button><button data-t="open">Openings</button><button data-t="learn">Learn</button><button data-t="rep">Coach report</button></nav>
+<section class="pane" id="daily"></section>
+<section class="pane hidden" id="review"><div class="card" id="gamesCard" style="margin-bottom:12px">
+    <h3>My chess.com games <span style="flex:1"></span><button class="btn sm" id="reloadGames">↻ Refresh</button></h3>
+    <div class="row" style="margin-top:0"><input type="hidden" id="ccUser"><button class="btn sm primary" id="latest">Review latest game</button></div>
+    <div class="glist" id="glist"><div class="muted">Loading games…</div></div>
+  </div>
+
+  <div class="card" id="inputCard">
+    <div class="muted" style="margin-bottom:6px">Or paste a PGN</div>
+    <textarea id="pgn" placeholder='[Event "Live Chess"]&#10;[White "you"]&#10;[Black "opponent"]&#10;&#10;1. e4 e5 2. Nf3 Nc6 ...' spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    <div class="row">
+      <button class="btn primary" id="go">Analyse game</button>
+      <label class="small">Depth
+        <select id="depth">
+          <option value="quick">Quick</option>
+          <option value="standard" selected>Standard</option>
+          <option value="deep">Deep</option>
+        </select>
+      </label>
+      <label class="small">Your username <input type="text" id="me" placeholder="optional" size="11" autocapitalize="off" autocomplete="off"></label>
+      <button class="btn" id="sample">Sample</button>
+    </div>
+    <div class="row" id="progRow" style="display:none">
+      <div class="progress"><div id="progBar"></div></div>
+      <span class="status" id="status"></span>
+      <button class="btn sm" id="stop">Stop</button>
+    </div>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div class="main hidden" id="main">
+    <div>
+      <div class="players"><span id="topPlayer"></span><span class="status" id="result"></span></div>
+      <div class="boardwrap">
+        <div class="evalbar" id="evalbar"><div class="w" id="evalW" style="height:50%"></div><div class="lbl" id="evalLbl"></div></div>
+        <div class="board" id="board"></div>
+      </div>
+      <div class="players"><span id="botPlayer"></span></div>
+      <div class="opening" id="opening"></div>
+      <div class="nav">
+        <button class="btn" id="first" title="Start">⏮</button>
+        <button class="btn" id="prev" title="Previous (←)">◀</button>
+        <button class="btn" id="next" title="Next (→)">▶</button>
+        <button class="btn" id="last" title="End">⏭</button>
+        <button class="btn" id="flip" title="Flip board (F)">⇅</button>
+      </div>
+      <div class="varbar hidden" id="varbar"><span class="muted">Line:</span><div class="vl" id="varline"></div><button class="btn sm" id="exitVar">✕ Back to game</button></div>
+    </div>
+
+    <div class="side">
+      <div class="card" id="verdictCard"></div>
+      <div class="card" id="engineCard">
+        <h3>Engine <span style="flex:1"></span>
+          <label class="toggle"><input type="checkbox" id="threats"> Threats</label>
+          <label class="toggle"><input type="checkbox" id="liveOn" checked> Top lines</label>
+        </h3>
+        <div class="elines" id="elines"><div class="muted">Available once the review finishes.</div></div>
+      </div>
+      <div class="card" style="padding:8px"><svg class="graph" id="graph" preserveAspectRatio="none"></svg></div>
+      <div class="card">
+        <div class="tabs" id="tabs">
+          <button data-tab="summary" class="on">Report</button>
+          <button data-tab="moves">Moves</button>
+          <button data-tab="history">History</button>
+        </div>
+        <div id="tab-summary"><div class="summary" id="summary"></div><div class="km" id="keymoments"></div>
+          <div class="actions"><button class="btn sm" id="practice">🎯 Practise my mistakes</button><button class="btn sm" id="copyPgn">Copy annotated PGN</button></div></div>
+        <div id="tab-moves" class="hidden"><div class="moves" id="moves"></div></div>
+        <div id="tab-history" class="hidden"><div id="insights"></div><div class="hist" id="history"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card hidden" id="histOnly" style="margin-top:14px"><h3>Past reviews</h3><div id="insights2"></div><div class="hist" id="history2"></div></div>
+
+  </section>
+<section class="pane hidden" id="open"></section>
+<section class="pane hidden" id="learn"></section>
+<section class="pane hidden" id="rep"></section>
+<div class="foot">Stockfish 19 (lite NNUE, WebAssembly) runs on your device · Not affiliated with chess.com or Lichess · <a href="#" id="credit" style="color:var(--accent)">Credits &amp; licences</a></div></div>
+<div class="modal hidden" id="modal"><div class="card"><h3>Annotated PGN</h3><textarea id="modalText" style="min-height:240px" readonly></textarea><div class="row"><button class="btn" id="modalClose">Close</button></div></div></div>
+
+
+<div class="modal hidden" id="cmodal"><div class="card credits"><h3>Credits &amp; licences</h3>
+<p>This app is free software under the <b>GNU GPL v3</b> (see LICENSE). Source: the repository this page is served from.</p>
+<ul><li><b>Stockfish</b> (GPLv3) via <b>stockfish.js 19</b> by Nathan Rugg (nmrugg), © 2026 Chess.com, LLC, based on Stockfish by T. Romstad, M. Costalba, J. Kiiski, G. Linscott and contributors. Net by Chris Bao (sscg13). Licence text: STOCKFISH-COPYING.txt.</li>
+<li><b>chess.js</b> © 2022 Jeff Hlywa, BSD-2-Clause.</li>
+<li><b>Opening names</b>: lichess-org/chess-openings, CC0.</li>
+<li><b>Puzzles</b>: the Lichess puzzle database, public domain (CC0), fetched from the Lichess API.</li>
+<li><b>Game review</b> (move labels, coach text, engine pool, explore, practice, history, PGN export) is based on the open "chess-review" app by kazp321, used with his permission.</li>
+<li>Games and ratings come from the public chess.com API.</li></ul>
+<div class="row"><button class="btn" id="cclose">Close</button></div></div></div>
+<script type="module" src="app.js"></script><script type="module" src="coach.js"></script></body></html>

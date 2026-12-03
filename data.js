@@ -1,0 +1,20 @@
+export const OP=[
+{n:'London System',c:'w',lv:[0,1500],m:'d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3',k:['Same setup against almost everything: pawns on c3, d4, e3, bishop out on f4','Develop Bd3, Nbd2, Nf3, castle, then aim for e4 or Ne5','Very little theory, a good way to learn plans before memorising lines']},
+{n:'Italian Game (slow)',c:'w',lv:[0,1700],m:'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7',k:['Aim the bishop at f7 and fight for the centre with c3 and d4 later','Castle early, keep pieces protected','Teaches classic middlegame plans with low risk']},
+{n:'Scotch Game',c:'w',lv:[900,1900],m:'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Bc4 Ne5 Bb3 Qg6',k:['Open the centre at once and get active pieces','Black queen sorties are punished by development and tempo','Fewer lines to learn than the Ruy Lopez']},
+{n:"Queen's Gambit",c:'w',lv:[1300,2400],m:'d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7',k:['Fight for the centre and make Black choose how to respond','Trade the pinning bishop when it helps, then play on the open c-file','Good for learning pawn structures and minority attacks']},
+{n:'Scandinavian Defense',c:'b',lv:[0,1600],m:'e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6',k:['Challenge e4 immediately, so you pick the structure','Retreat the queen to a5, then develop with ...Nf6, ...c6, ...Bf5','Solid and easy to learn']},
+{n:'Caro-Kann Defense',c:'b',lv:[0,2400],m:'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bf4 Ngf6 O-O-O Be7',k:['Get the light-squared bishop out before ...e6','Rock-solid pawn structure and clear endgame plans','Works at every level, strong players use it too']},
+{n:'French Defense',c:'b',lv:[1000,2400],m:'e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 O-O Nf3 c5',k:['Counter-attack the centre with ...c5 and ...f6','Your light-squared bishop can be passive, so plan how to free it','Good if you like closed, strategic games']},
+{n:'Slav Defense',c:'b',lv:[900,2400],m:'d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O Nbd7',k:['Support d5 with ...c6 and keep the bishop outside the pawn chain','Win the c4 pawn only when you can hold it','Reliable against 1.d4']},
+{n:"Queen's Gambit Declined",c:'b',lv:[1300,2400],m:'d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 Bxf6 Bxf6 cxd5 exd5',k:['Hold d5 and develop calmly, then free your game with ...b6 and ...Bb7','Learn the exchange structure that arises','Teaches the plans behind classical chess']},
+{n:"King's Indian Defense",c:'b',lv:[1500,2400],m:'d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7',k:['Let White build a big centre, then hit it with ...e5','Plan a kingside pawn storm after White locks the centre','Sharp and attacking, needs more theory']}
+];
+
+export const EG=[
+{n:'Mate with king and queen',min:0,fen:'4k3/8/8/8/8/8/3Q4/4K3 w - - 0 1',win:'mate',goal:'Checkmate the black king. Avoid stalemate!',tip:'Use the queen to shrink the box around the king, then bring your king close before the final check.'},
+{n:'Mate with king and rook',min:0,fen:'8/8/8/3k4/8/8/8/R3K3 w - - 0 1',win:'mate',goal:'Checkmate the black king.',tip:'Cut the king off with the rook, march your king up to face it, then push it to the edge and check.'},
+{n:'King and pawn: take the opposition',min:900,fen:'4k3/8/4K3/4P3/8/8/8/8 w - - 0 1',win:'promo',goal:'Promote the pawn. White to move wins.',tip:'Put your king in front of the pawn, one square off to the side first (Kd6), and keep your king ahead of the pawn.'},
+{n:'Two rooks: ladder mate',min:1000,fen:'4k3/8/8/8/8/8/R7/1R2K3 w - - 0 1',win:'mate',goal:'Checkmate with the two rooks.',tip:'Use one rook to cut a rank, then the other to cut the next rank. Push the king to the edge.'},
+{n:'Lucena: build the bridge',min:1300,fen:'3K1k2/3P4/8/8/8/8/r7/4R3 w - - 0 1',win:'promo',goal:'Promote the pawn. White to move wins.',tip:'Rook to e4, then walk your king out and use the rook as a shield against the checks (the bridge).'}
+];
